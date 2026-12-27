@@ -81,12 +81,30 @@
           </div>
         </article>
 
-        <article class="project project--feature" data-tags="game data">
-          <div class="project__meta"><span class="tag tag--data">Data</span><span class="tag tag--game">Game design</span> 2026</div>
-          <h3>Dota2 Tracker</h3>
-          <p>I built a browser-based match review tool to answer questions a scoreboard leaves open. Who created an early lead? Which players helped their team recover after a difficult start?</p>
-          <p>Players can look up a public Steam account or load a replay locally to compare performances across match phases. I designed three scores for each role: Performance, Tempo and Liability. They account for the different responsibilities of a support and a carry.</p>
-          <p class="project__links"><a href="https://teto5527.github.io/dota2-tracker/">Try Dota2 Tracker</a> <a href="https://github.com/teto5527/dota2-tracker">Source on GitHub</a></p>
+        <article class="project project--feature tracker" data-tags="game data">
+          <div>
+            <div class="project__meta"><span class="tag tag--data">Data</span><span class="tag tag--game">Game design</span> 2026</div>
+            <h3>Dota2 Tracker</h3>
+            <p>Who built the early lead, and when did the other team catch up? I built a match review tool that compares players phase by phase, using OpenDota data or a locally parsed replay.</p>
+            <p>I designed three scores around each role’s responsibilities. Performance, Tempo and Liability help explain what a support or carry contributed beyond their kill count.</p>
+            <p class="project__links"><a class="tracker__cta" href="https://teto5527.github.io/dota2-tracker/">Try Dota2 Tracker ↗</a> <a href="https://github.com/teto5527/dota2-tracker">Source on GitHub</a></p>
+          </div>
+          <section class="review" aria-label="Illustrative match review">
+            <div class="review__heading"><h4>Carry comparison</h4><small>Sample data</small></div>
+            <div class="review__phases" role="group" aria-label="Match phase in minutes">
+              <button type="button" aria-pressed="true">0–10 min</button>
+              <button type="button" aria-pressed="false">10–20 min</button>
+              <button type="button" aria-pressed="false">20+ min</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <p class="review__lead">Radiant leads by 120 GPM</p>
+              <div class="review__row">Radiant <span>520</span></div>
+              <div class="review__bar"><div style="width:52%"></div></div>
+              <div class="review__row">Dire <span>400</span></div>
+              <div class="review__bar"><div style="width:40%"></div></div>
+              <small>Gold per minute during this phase</small>
+            </div>
+          </section>
         </article>
 
         <article class="project project--feature" data-tags="game">
