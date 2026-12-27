@@ -355,3 +355,44 @@ a:hover { text-decoration-color: currentColor; }
 }
 .js .sheet.is-dealt { animation: none; }
 .js .project.reveal.is-leaving { opacity: 0; transform: scale(.96); transition-delay: 0s; }
+
+/* Tracker match review */
+.tracker:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.tracker .project__links { align-items: center; gap: 1rem; }
+.tracker .project__links .tracker__cta {
+  background: var(--data);
+  color: white;
+  padding: .65rem 1rem;
+  border-radius: 8px;
+}
+.tracker .project__links .tracker__cta:hover { background: #095f55; }
+.review {
+  background: radial-gradient(ellipse at top right, #184844, transparent 70%), #151e30;
+  color: white;
+  border-radius: 12px;
+  padding: clamp(1rem, 2.3vw, 1.75rem);
+  font-variant-numeric: tabular-nums;
+}
+.review__heading, .review__row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.review h4 { margin: 0; font: 600 1.15rem var(--display); }
+.review small { color: #c2d0db; font-size: .83rem; }
+.review__phases { display: flex; background: #0c1422; padding: 4px; border-radius: 8px; margin: 1rem 0; }
+.review button { flex: 1; border: 0; border-radius: 5px; background: transparent; color: #dce6ed; font: 600 .85rem var(--body); padding: .65rem 0; cursor: pointer; }
+.review button[aria-pressed=true] { background: #b0f4df; color: #102e30; }
+.review button:focus-visible { outline-color: white; }
+.review__lead { font: 600 clamp(1.1rem, 2vw, 1.45rem) var(--display); margin-bottom: .8rem; }
+.review__row { font-size: .92rem; }
+.review__bar { background: #ffffff1c; height: 9px; border-radius: 5px; margin: .25rem 0 .85rem; }
+.review__bar div { height: 100%; border-radius: inherit; background: #60e3bb; transition: width .35s ease; }
+.review__bar:last-of-type div { background: #c8a5ff; }
+.no-js .review__phases button:not([aria-pressed=true]) { display: none; }
+.no-js .review button { cursor: default; }
+@media (max-width: 820px) {
+  .tracker:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .tracker { padding: 1rem; }
+}

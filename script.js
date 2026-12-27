@@ -123,3 +123,21 @@ if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
     setTimeout(() => sheet.classList.remove('is-tilting'), 600);
   });
 }
+
+/* Illustrative phase averages on a shared 0–1,000 GPM scale. */
+const review = document.querySelector('.review');
+const phases = review.querySelectorAll('button');
+const sampleGpm = [[520, 400], [580, 640], [710, 890]];
+phases.forEach((button, phase) => {
+  button.addEventListener('click', () => {
+    phases.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    const values = sampleGpm[phase];
+    const gap = values[0] - values[1];
+    review.querySelector('.review__lead').textContent =
+      `${gap > 0 ? 'Radiant' : 'Dire'} leads by ${Math.abs(gap)} GPM`;
+    review.querySelectorAll('.review__row span').forEach((label, i) => {
+      label.textContent = values[i];
+      label.parentElement.nextElementSibling.firstElementChild.style.width = `${values[i] / 10}%`;
+    });
+  });
+});
