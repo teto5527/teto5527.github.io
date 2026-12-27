@@ -396,3 +396,37 @@ a:hover { text-decoration-color: currentColor; }
   .tracker:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
   .tracker { padding: 1rem; }
 }
+
+/* Featured game and published work */
+.project--lead:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  align-items: center;
+  padding: 2rem;
+  gap: 1.5rem 2rem;
+  background: linear-gradient(120deg, #f6f1ff, white 58%);
+}
+.project--lead .project__body { padding: 0; }
+.project--lead .project__body p:last-child { margin: 0; }
+.project--lead .project__media { border-radius: 9px; overflow: hidden; box-shadow: 0 12px 26px -14px #27154285; }
+.project--lead .figures, .project--lead details { grid-column: 1 / -1; }
+.project--lead .figures {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  border-block: 1px solid var(--line);
+  padding-block: 1rem;
+  margin: 0;
+}
+.project--lead summary { cursor: pointer; color: var(--game); font-weight: 600; }
+.project--lead details p { margin: .75rem 0 0; }
+.project--case { border-top: 4px solid var(--game); }
+.project--case h3 { font-size: 1.65rem; }
+.project--case .figures { background: var(--game-soft); padding: 1rem; border-radius: 8px; gap: 1rem 2rem; }
+@media (max-width: 960px) {
+  .project--lead:not([hidden]) { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; gap: 1rem; }
+}
+@media (max-width: 620px) {
+  .project--lead .figures { grid-template-columns: repeat(2, 1fr); }
+  .project--lead .figures dt { font-size: .86rem; }
+}
